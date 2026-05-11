@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金属包装行业基础盖检测案例 - 杭州智感科技</title>
+    <meta name="description" content="智感科技金属包装行业基础盖检测案例，智能视觉检测解决方案，提升检测效率80%，漏检率降至0.1%以下。">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #1A1A1A;
+            background: #FFFFFF;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-wrap { padding-top: 72px; }
+
+        /* ─── 英雄区 ─── */
+        .case-hero {
+            position: relative;
+            height: 55vh;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #1A1A1A;
+        }
+        .case-hero-bg {
+            position: absolute;
+            inset: 0;
+        }
+        .case-hero-bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+        .case-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,113,227,0.15) 0%, rgba(255,255,255,0.6) 100%);
+        }
+        .case-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 40px;
+        }
+        .case-hero-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #0071E3;
+            background: rgba(0,113,227,0.08);
+            padding: 4px 16px;
+            border-radius: 0px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .case-hero-title {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 900;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .case-hero-sub {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ─── 内容区 ─── */
+        .case-content { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+        /* ─── 痛点 vs 优势 ─── */
+        .contrast-section { padding: 80px 0; background: #F8F9FA; }
+        .contrast-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        .contrast-header { text-align: center; margin-bottom: 56px; }
+        .contrast-header-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1A1A1A;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+        .contrast-header-sub { font-size: 0.9rem; color: #999; }
+        .contrast-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #FFFFFF; border-radius: 0px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+        .contrast-col { padding: 48px 44px; }
+        .contrast-col-header { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+        .contrast-col-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; }
+        .contrast-col.pain .contrast-col-icon { background: #EFEFEF; color: #999; }
+        .contrast-col.gain .contrast-col-icon { background: #E8F0FF; color: #0071E3; }
+        .contrast-col-title { font-size: 1.8rem; font-weight: 800; color: #1A1A1A; letter-spacing: 0.02em; text-transform: uppercase; }
+        .contrast-row { display: flex; flex-direction: column; }
+        .contrast-item { padding: 20px 0; border-bottom: 1px solid #F0F0F0; }
+        .contrast-item:last-child { border-bottom: none; }
+        .contrast-item-icon { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+        .contrast-item-icon span:first-child { font-size: 0.7rem; color: #CCC; font-family: monospace; }
+        .contrast-item-title { font-size: 0.95rem; font-weight: 700; color: #1A1A1A; line-height: 1.5; }
+        .contrast-item-desc { font-size: 0.85rem; color: #888; margin-top: 4px; line-height: 1.6; padding-left: 20px; display: none; }
+        .contrast-item-title.pain-title { color: #333; }
+        .contrast-item-title.gain-title { color: #0071E3; font-weight: 600; }
+
+        /* ─── 解决方案 ─── */
+        .solution-section { padding: 80px 0; border-top: 1px solid #F0F0F0; }
+        .solution-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .solution-header-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #0071E3;
+            background: rgba(0,113,227,0.08);
+            padding: 4px 16px;
+            border-radius: 0px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .solution-header-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1A1A1A;
+            letter-spacing: -0.02em;
+        }
+        .solution-card {
+            background: #FFFFFF;
+            border-radius: 0px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            min-height: 400px;
+        }
+        .solution-info {
+            padding: 48px 52px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .solution-meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .solution-meta-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #0071E3;
+            background: rgba(0,113,227,0.08);
+            padding: 4px 12px;
+            border-radius: 0px;
+        }
+        .solution-meta-tag.industry { color: #666; background: #F0F0F0; }
+        .solution-desc {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.7;
+        }
+        .solution-img-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+        .solution-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .solution-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,113,227,0.15) 0%, rgba(0,0,0,0.05) 100%);
+        }
+        .solution-effect-section {
+            margin-top: 32px;
+            padding: 0 0 56px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .solution-effect-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1A1A1A;
+            margin-bottom: 24px;
+            letter-spacing: 0.01em;
+            text-align: center;
+        }
+        .solution-effect-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .solution-effect-item {
+            background: #F5F7FA;
+            border-radius: 0px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+        .solution-effect-item:hover {
+            box-shadow: 0 4px 20px rgba(0,113,227,0.12);
+            transform: scale(1.02);
+        }
+        .solution-effect-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #0071E3;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .solution-effect-unit {
+            font-size: 1rem;
+            color: #0071E3;
+            font-weight: 600;
+        }
+        .solution-effect-label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        /* ─── 动画 ─── */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ─── 响应式 ─── */
+        @media (max-width: 1024px) {
+            .contrast-table, .solution-card { grid-template-columns: 1fr; }
+            .solution-effect-grid { grid-template-columns: repeat(3, 1fr); }
+            .contrast-inner { padding: 0 20px; }
+            .solution-effect-section { padding: 0 20px 40px; }
+        }
+        @media (max-width: 768px) {
+            .contrast-col { padding: 28px 20px; }
+            .solution-info { padding: 32px 24px; }
+            .solution-effect-grid { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+            .solution-effect-number { font-size: 1.3rem; }
+            .solution-effect-section { padding: 0 20px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+        <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">智感科技</span>
+                <span class="logo-en">ZHIGAN TECH</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="about.html" class="nav-link">关于我们</a>
+                <div class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-link">产品</a>
+                    <div class="nav-submenu">
+                        <a href="products-metal.html" class="nav-submenu-item">金属包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">磁性材料</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">其他包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">军工产品</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown nav-dropdown-cases">
+                    <a href="javascript:void(0)" class="nav-link active">案例</a>
+                    <div class="nav-submenu cases-mega">
+                        <div class="cases-mega-inner">
+                            <div class="cases-tabs">
+                                <div class="cases-tab active" data-tab="metal">金属包装行业</div>
+                                <div class="cases-tab" data-tab="magnetic">磁性材料行业</div>
+                                <div class="cases-tab" data-tab="other">其他包装行业</div>
+                                <div class="cases-tab" data-tab="military">军工行业</div>
+                            </div>
+                            <div class="cases-panels">
+                                <div class="cases-panel active" data-panel="metal">
+                                    <div class="cases-grid">
+                                        <a href="case-metal-cap.html" class="cases-item">基础盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">易开盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">喷雾盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">奶粉罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">金属罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">条码识别检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">焊缝检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">印铁彩印检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="magnetic">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼尺寸、外观检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼六面体检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">色差闪测</a>
+                                        <a href="javascript:void(0)" class="cases-item">充磁极性检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">三维闪测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="other">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">医药盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">OCR-批次信息采集系统</a>
+                                        <a href="javascript:void(0)" class="cases-item">电池盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">纸容器视觉检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="military">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">火箭电连接器性能检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">射孔弹尺寸检测</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="news.html" class="nav-link">资讯</a>
+                <a href="contact.html" class="nav-link">联系我们</a>
+            </nav>
+            <a href="contact.html" class="nav-consult-btn">立即咨询</a>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="page-wrap">
+
+        <!-- ==================== 英雄区 ==================== -->
+        <section class="case-hero">
+            <div class="case-hero-bg">
+                <img src="assets/hero-factory-sorting.jpg" alt="" class="case-hero-bg-img">
+            </div>
+            <div class="case-hero-overlay"></div>
+            <div class="case-hero-content fade-up">
+                <h1 class="case-hero-title">基础盖检测解决方案</h1>
+            </div>
+        </section>
+
+        <!-- ==================== 痛点 vs 优势 ==================== -->
+        <section class="contrast-section">
+            <div class="contrast-inner">
+                <div class="contrast-table fade-up">
+                    <div class="contrast-col pain">
+                        <div class="contrast-col-header">
+                            <div class="contrast-col-icon">—</div>
+                            <div class="contrast-col-title">业务痛点</div>
+                        </div>
+                        <div class="contrast-row">
+                            <div class="contrast-item">
+                                <div class="contrast-item-icon">
+                                    <span>—</span>
+                                    <div class="contrast-item-title pain-title">传统人工检测效率低、难以满足高速产线的检测需求</div>
+                                </div>
+                            </div>
+                            <div class="contrast-item">
+                                <div class="contrast-item-icon">
+                                    <span>—</span>
+                                    <div class="contrast-item-title pain-title">漏检率高、人眼疲劳导致缺陷品流入市场、影响品牌声誉</div>
+                                </div>
+                            </div>
+                            <div class="contrast-item">
+                                <div class="contrast-item-icon">
+                                    <span>—</span>
+                                    <div class="contrast-item-title pain-title">检测速度跟不上产线节拍、成为整线效率瓶颈</div>
+                                </div>
+                            </div>
+                            <div class="contrast-item">
+                                <div class="contrast-item-icon">
+                                    <span>—</span>
+                                    <div class="contrast-item-title pain-title">人工成本逐年上升、企业利润空间受到严重挤压</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contrast-col gain">
+                        <div class="contrast-col-header">
+                            <div class="contrast-col-icon">✓</div>
+                            <div class="contrast-col-title">产品优势</div>
+                        </div>
+                        <div class="contrast-row">
+                            <div class="contrast-item">
+                                <div class="contrast-item-icon">
+                                    <span>✓</span>
+                                    <div class="contrast-item-title gain-title">智能视觉检测系统、24小时稳定运行、零疲劳问题</div>
+                                </div>
+                            </div>
+                            <div class="contrast-item">
+                                <div class="contrast-item-icon">
+                                    <span>✓</span>
+                                    <div class="contrast-item-title gain-title">精准缺陷识别、综合精度达99.9%以上</div>
+                                </div>
+                            </div>
+                            <div class="contrast-item">
+                                <div class="contrast-item-icon">
+                                    <span>✓</span>
+                                    <div class="contrast-item-title gain-title">高速全量筛查、检测速度达1200盖/分钟</div>
+                                </div>
+                            </div>
+                            <div class="contrast-item">
+                                <div class="contrast-item-icon">
+                                    <span>✓</span>
+                                    <div class="contrast-item-title gain-title">减少人力依赖，严控生产成本，提升经营利润</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 解决方案 ==================== -->
+        <section class="case-content solution-section">
+            <div class="solution-header fade-up">
+                <h2 class="solution-header-title">行业案例</h2>
+            </div>
+            <div class="solution-card fade-up">
+                <div class="solution-info">
+                    <div class="solution-meta">
+                        <span class="solution-meta-tag">某知名食品集团</span>
+                        <span class="solution-meta-tag industry">食品饮料</span>
+                    </div>
+                    <p class="solution-desc">
+                        部署智感科技第四代金属罐视觉检测系统，集成外观缺陷与密封性检测功能，覆盖盖边、胶槽、盖面、印刷质量等多维缺陷识别，一站式完成全流程质量管控。
+                    </p>
+                </div>
+                <div class="solution-img-wrap">
+                    <img src="assets/factory-tech.jpg" alt="工厂设备">
+                    <div class="solution-img-overlay"></div>
+                </div>
+            </div>
+            <div class="solution-effect-section fade-up">
+                <div class="solution-effect-title">客户实际成效</div>
+                <div class="solution-effect-grid">
+                    <div class="solution-effect-item">
+                        <div class="solution-effect-number">↑ 80<span class="solution-effect-unit">%</span></div>
+                        <div class="solution-effect-label">检测效率提升</div>
+                    </div>
+                    <div class="solution-effect-item">
+                        <div class="solution-effect-number">↓ 0.1<span class="solution-effect-unit">%</span></div>
+                        <div class="solution-effect-label">漏检率降至</div>
+                    </div>
+                    <div class="solution-effect-item">
+                        <div class="solution-effect-number">↓ 120<span class="solution-effect-unit">万</span></div>
+                        <div class="solution-effect-label">年节省人工成本</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== 底部 ==================== -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">智感科技</h3>
+                    <p class="footer-tagline">工业视觉检测设备制造商</p>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-list">
+                        <li>
+                            <span class="footer-label" style="flex-shrink:0;">地址</span>
+                            <span>浙江省杭州市余杭区余杭街道钱学森路与智溢路交叉口海创福智中心2幢4层</span>
+                        </li>
+                        <li>
+                            <span class="footer-label">电话</span>
+                            <span>0571-87607561</span>
+                        </li>
+                        <li>
+                            <span class="footer-label">邮箱</span>
+                            <span>info@zhigantech.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 杭州智感科技有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+    (function() {
+        // 淡入动画
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(function(el) {
+            observer.observe(el);
+        });
+
+        // 移动端菜单
+        var toggle = document.getElementById('navToggle');
+        var menu = document.getElementById('navMenu');
+        if (toggle && menu) {
+            toggle.addEventListener('click', function() {
+                menu.classList.toggle('open');
+                toggle.classList.toggle('active');
+            });
+        }
+    })();
+    </script>
+
+    <script>
+    document.querySelectorAll('.cases-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.cases-tab').forEach(function(t) { t.classList.remove('active'); });
+            this.classList.add('active');
+            var panel = document.querySelector('.cases-panel[data-panel="' + this.getAttribute('data-tab') + '"]');
+            if (panel) {
+                document.querySelectorAll('.cases-panel').forEach(function(p) { p.classList.remove('active'); });
+                panel.classList.add('active');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

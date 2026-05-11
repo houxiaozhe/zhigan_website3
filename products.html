@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品中心 - 杭州智感科技</title>
+  <meta name="description" content="杭州智感科技产品中心，覆盖金属包装、磁性材料、医药包装、军工等多行业的专业检测设备。">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ─── Page Hero ─── */
+    .page-hero {
+      position: relative;
+      padding: 160px 0 80px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #0071E3 100%);
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .page-hero .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 12px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--color-text-light);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .page-hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.85);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ─── Tab Section ─── */
+    .products-tabs-section {
+      padding: 48px 0 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+
+    .products-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-gray);
+      border-radius: 12px;
+      padding: 4px;
+      width: fit-content;
+    }
+
+    .products-tab-btn {
+      padding: 10px 28px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .products-tab-btn:hover { color: var(--text-dark); }
+
+    .products-tab-btn.active {
+      background: rgba(0, 113, 227, 0.08);
+      color: var(--primary, #0071E3);
+      box-shadow: 0 1px 4px rgba(0,113,227,0.12);
+    }
+
+    .tab-select-wrap { display: none; }
+
+    /* ─── Product Grid ─── */
+    .products-panel { display: none; padding: 0 40px 80px; max-width: 1200px; margin: 0 auto; }
+    .products-panel.active { display: block; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* ─── Product Card (with image) ─── */
+    .product-card {
+      background: var(--bg-white);
+      border: 1px solid var(--color-border, #E5E7EB);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: default;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+      border-color: var(--primary);
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      background: var(--bg-gray);
+      position: relative;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--color-bg-alt, #F5F7FA) 0%, var(--color-bg-alt, #F5F7FA) 100%);
+      gap: 8px;
+    }
+
+    .product-img-placeholder .placeholder-icon {
+      font-size: 32px;
+      opacity: 0.5;
+    }
+
+    .product-img-placeholder .placeholder-text {
+      font-size: 11px;
+      color: #999999;
+      letter-spacing: 1px;
+    }
+
+    .product-body {
+      padding: 24px 24px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark, #1A1A1A);
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .product-card p {
+      font-size: 14px;
+      color: var(--text-light, #666666);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    /* ─── Military Cards ─── */
+    .products-panel[data-type="military"] .product-card {
+      background: var(--military-bg, #2A2A2A);
+      border-color: #3A3A3A;
+    }
+
+    .products-panel[data-type="military"] .product-card h3 { color: #FFFFFF; }
+    .products-panel[data-type="military"] .product-card p { color: #B0B0B0; }
+
+    .products-panel[data-type="military"] .product-img-placeholder { background: #2A2A2A; }
+
+    .products-panel[data-type="military"] .product-img-placeholder .placeholder-text { color: #777777; }
+
+    .products-panel[data-type="military"] .product-card:hover {
+      border-color: var(--primary);
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--color-bg-alt, #F5F7FA);
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .cta-section h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-dark, #1A1A1A);
+      margin-bottom: 12px;
+      letter-spacing: -0.8px;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      color: var(--text-light, #666666);
+      margin-bottom: 32px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--primary, #0071E3);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 40px;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: var(--color-primary-dark, #005BB5);
+      transform: translateY(-1px);
+    }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 768px) {
+      .page-hero { padding: 160px 0 80px; }
+      .page-hero h1 { font-size: 30px; }
+      .page-hero p { font-size: 15px; }
+
+      .products-tabs-section { padding-left: 20px; padding-right: 20px; padding-top: 32px; padding-bottom: 40px; }
+      .products-tabs { display: none; }
+      .tab-select-wrap { display: block; }
+      .tab-select {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 16px;
+        border: 1px solid #E0E0E0;
+        border-radius: 10px;
+        background: var(--bg-white);
+        color: var(--text-dark);
+        appearance: none;
+        cursor: pointer;
+      }
+
+      .products-panel { padding: 0 20px 60px; }
+      .product-grid { grid-template-columns: 1fr; gap: 16px; }
+      .cta-section h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 导航栏（与首页一致） ==================== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">智感科技</span>
+                <span class="logo-en">ZHIGAN TECH</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="about.html" class="nav-link">关于我们</a>
+                <div class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-link active">产品</a>
+                    <div class="nav-submenu">
+                        <a href="products-metal.html" class="nav-submenu-item">金属包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">磁性材料</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">其他包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">军工产品</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown nav-dropdown-cases">
+                    <a href="javascript:void(0)" class="nav-link">案例</a>
+                    <div class="nav-submenu cases-mega">
+                        <div class="cases-mega-inner">
+                            <div class="cases-tabs">
+                                <div class="cases-tab active" data-tab="metal">金属包装行业</div>
+                                <div class="cases-tab" data-tab="magnetic">磁性材料行业</div>
+                                <div class="cases-tab" data-tab="other">其他包装行业</div>
+                                <div class="cases-tab" data-tab="military">军工行业</div>
+                            </div>
+                            <div class="cases-panels">
+                                <div class="cases-panel active" data-panel="metal">
+                                    <div class="cases-grid">
+                                        <a href="case-metal-cap.html" class="cases-item">基础盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">易开盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">喷雾盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">奶粉罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">金属罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">条码识别检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">焊缝检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">印铁彩印检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="magnetic">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼尺寸、外观检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼六面体检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">色差闪测</a>
+                                        <a href="javascript:void(0)" class="cases-item">充磁极性检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">三维闪测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="other">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">医药盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">OCR-批次信息采集系统</a>
+                                        <a href="javascript:void(0)" class="cases-item">电池盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">纸容器视觉检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="military">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">火箭电连接器性能检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">射孔弹尺寸检测</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="news.html" class="nav-link">资讯</a>
+                <a href="contact.html" class="nav-link">联系我们</a>
+            </nav>
+            <a href="contact.html" class="nav-consult-btn">立即咨询</a>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+<!-- ==================== 页面大标题 ==================== -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container" style="max-width:1200px;margin:0 auto;padding:0 40px;">
+    <div class="page-hero-content fade-up">
+      <div class="section-label">PRODUCTS</div>
+      <h1>产品中心</h1>
+      <p>覆盖金属包装、磁性材料、医药包装、军工等多行业的专业检测设备</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 二级导航 Tab ==================== -->
+<section class="products-tabs-section">
+  <div class="products-tabs" id="productsTabs">
+    <button class="products-tab-btn active" data-slug="metal-packaging">金属包装</button>
+    <button class="products-tab-btn" data-slug="magnetic-materials">磁性材料</button>
+    <button class="products-tab-btn" data-slug="other-packaging">其他包装</button>
+    <button class="products-tab-btn" data-slug="military">军工产品</button>
+  </div>
+  <div class="tab-select-wrap" style="margin-top:16px;">
+    <select class="tab-select" id="tabSelect">
+      <option value="metal-packaging">金属包装</option>
+      <option value="magnetic-materials">磁性材料</option>
+      <option value="other-packaging">其他包装</option>
+      <option value="military">军工产品</option>
+    </select>
+  </div>
+</section>
+
+<!-- ==================== 产品面板 ==================== -->
+<section>
+
+  <!-- 金属包装产品 -->
+  <div class="products-panel active" id="panel-metal-packaging" data-type="normal">
+    <div class="product-grid" id="grid-metal-packaging"></div>
+  </div>
+
+  <!-- 磁性材料产品 -->
+  <div class="products-panel" id="panel-magnetic-materials" data-type="normal">
+    <div class="product-grid" id="grid-magnetic-materials"></div>
+  </div>
+
+  <!-- 其他包装产品 -->
+  <div class="products-panel" id="panel-other-packaging" data-type="normal">
+    <div class="product-grid" id="grid-other-packaging"></div>
+  </div>
+
+  <!-- 军工产品 -->
+  <div class="products-panel" id="panel-military" data-type="military">
+    <div class="product-grid" id="grid-military"></div>
+  </div>
+
+</section>
+
+
+
+
+<script>
+var productData = [
+  // 金属包装产品（8款）
+  { slug: 'metal-packaging', name: '基础盖检测设备', desc: '适配全行业金属基础盖，精准识别表面划痕、凹凸、脏污等常见缺陷，支持高速在线全检', img: 'https://picsum.photos/seed/basic-cap/560/350', category: '金属包装' },
+  { slug: 'metal-packaging', name: '易开盖检测设备', desc: '适配食品饮料、化工等行业易开盖，检测开合性能、表面缺陷，保障产品合规', img: 'https://picsum.photos/seed/easy-open/560/350', category: '金属包装' },
+  { slug: 'metal-packaging', name: '喷雾盖检测设备', desc: '适配化工、医药等行业喷雾盖，检测密封性能、喷嘴缺陷，杜绝泄漏隐患', img: 'https://picsum.photos/seed/spray-cap/560/350', category: '金属包装' },
+  { slug: 'metal-packaging', name: '奶粉罐检测设备', desc: '适配干粉、食品饮料行业奶粉罐，检测罐身变形、罐内异物、喷码合规性', img: 'https://picsum.photos/seed/milk-powder/560/350', category: '金属包装' },
+  { slug: 'metal-packaging', name: '金属罐检测设备', desc: '适配全金属包装相关行业，检测罐身焊缝、罐内异物、倒罐、混罐等问题', img: 'https://picsum.photos/seed/metal-can/560/350', category: '金属包装' },
+  { slug: 'metal-packaging', name: '条码识别检测设备', desc: '适配全行业金属包装场景，精准识别条码、喷码，可联动生产追溯系统', img: 'https://picsum.photos/seed/barcode/560/350', category: '金属包装' },
+  { slug: 'metal-packaging', name: '焊缝检测设备', desc: '适配化工、食品饮料行业金属罐，高精度检测焊缝缺陷，保障罐体密封性', img: 'https://picsum.photos/seed/weld-seam/560/350', category: '金属包装' },
+  { slug: 'metal-packaging', name: '印铁彩印检测设备', desc: '适配印刷、食品饮料行业，检测印铁彩印色差、套印偏差、图案缺陷', img: 'https://picsum.photos/seed/printed-metal/560/350', category: '金属包装' },
+  // 磁性材料产品（5款）
+  { slug: 'magnetic-materials', name: '汝铁硼尺寸/外观检测设备', desc: '同步完成尺寸精密测量与外观缺陷识别，高效稳定', img: 'https://picsum.photos/seed/ndFeB-size/560/350', category: '磁性材料' },
+  { slug: 'magnetic-materials', name: '汝铁硼六面体检测设备', desc: 'AI智能驱动，一次完成六面全方位检测，不漏检、不误检', img: 'https://picsum.photos/seed/ndFeB-six/560/350', category: '磁性材料' },
+  { slug: 'magnetic-materials', name: '色差闪测设备', desc: '快速检测色差、尺寸偏差，高精度、高效率', img: 'https://picsum.photos/seed/color-diff/560/350', category: '磁性材料' },
+  { slug: 'magnetic-materials', name: '充磁极性检测设备', desc: '精准检测充磁极性，避免极性错误', img: 'https://picsum.photos/seed/polarity/560/350', category: '磁性材料' },
+  { slug: 'magnetic-materials', name: '三维闪测设备', desc: '全景三维测量，捕捉细微尺寸偏差', img: 'https://picsum.photos/seed/3d-flash/560/350', category: '磁性材料' },
+  // 其他包装产品（4款）
+  { slug: 'other-packaging', name: '医药盖外观缺陷检测设备', desc: '精准识别划痕、破损、脏污，符合行业高标准', img: 'https://picsum.photos/seed/pharma-cap/560/350', category: '其他包装' },
+  { slug: 'other-packaging', name: 'OCR-批次信息采集系统', desc: '自动采集批次、日期，实现生产追溯', img: 'https://picsum.photos/seed/ocr-batch/560/350', category: '其他包装' },
+  { slug: 'other-packaging', name: '电池盖外观缺陷检测设备', desc: '检测表面缺陷、尺寸偏差，保障封装安全', img: 'https://picsum.photos/seed/battery-cap/560/350', category: '其他包装' },
+  { slug: 'other-packaging', name: '纸容器视觉检测设备', desc: '检测折痕、破损、印刷缺陷', img: 'https://picsum.photos/seed/paper-container/560/350', category: '其他包装' },
+  // 军工产品（2款）
+  { slug: 'military', name: '火箭电连接器性能检测设备', desc: '遵循军工标准，检测导通性、绝缘性，保障可靠性', img: 'https://picsum.photos/seed/rocket-connector/560/350', category: '军工产品' },
+  { slug: 'military', name: '射孔弹尺寸检测设备', desc: '高精度检测尺寸偏差、外观缺陷，符合一致性要求', img: 'https://picsum.photos/seed/perforating/560/350', category: '军工产品' }
+];
+
+function createCard(product) {
+  return '<div class="product-card fade-up">' +
+    '<div class="product-img-wrap">' +
+      '<img src="' + product.img + '" alt="' + product.name + '" loading="lazy">' +
+    '</div>' +
+    '<div class="product-body">' +
+      '<h3>' + product.name + '</h3>' +
+      '<p>' + product.desc + '</p>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderProducts() {
+  var slugs = ['metal-packaging','magnetic-materials','other-packaging','military'];
+  slugs.forEach(function(slug) {
+    var grid = document.getElementById('grid-' + slug);
+    if (!grid) return;
+    var items = productData.filter(function(p) { return p.slug === slug; });
+    grid.innerHTML = items.map(createCard).join('');
+  });
+}
+
+function switchTab(slug) {
+  document.querySelectorAll('.products-tab-btn').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.slug === slug);
+  });
+  document.querySelectorAll('.products-panel').forEach(function(p) {
+    p.classList.toggle('active', p.id === 'panel-' + slug);
+  });
+  // 切换后立即显示新面板的产品卡片
+  setTimeout(function() {
+    var activePanel = document.querySelector('.products-panel.active');
+    if (activePanel) {
+      activePanel.querySelectorAll('.fade-up').forEach(function(el) {
+        el.classList.add('visible');
+      });
+    }
+  }, 10);
+}
+
+document.querySelectorAll('.products-tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() { switchTab(this.dataset.slug); });
+});
+
+var tabSel = document.getElementById('tabSelect');
+if (tabSel) { tabSel.addEventListener('change', function() { switchTab(this.value); }); }
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderProducts();
+  // 立即显示产品卡片（不等滚动触发fade-up）
+  setTimeout(function() {
+    document.querySelectorAll('.products-panel.active .fade-up').forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }, 50);
+});
+</script>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta-section">
+  <h2>需要定制检测方案？</h2>
+  <p>联系我们，获取专业的产品选型与技术方案支持</p>
+  <a href="contact.html" class="cta-btn">立即咨询</a>
+</section>
+
+<!-- ==================== 底部（与首页一致） ==================== -->
+<!-- ==================== 底部 ==================== -->
+
+    
+
+
+
+<footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">智感科技</h3>
+                    <p class="footer-tagline">工业视觉检测设备制造商</p>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-list">
+                        <li>
+                            <span class="footer-label" style="flex-shrink:0;">地址</span>
+                            <span>浙江省杭州市余杭区余杭街道钱学森路与智溢路交叉口海创福智中心2幢4层</span>
+                        </li>
+                        <li>
+                            <span class="footer-label">电话</span>
+                            <span>0571-87607561</span>
+                        </li>
+                        <li>
+                            <span class="footer-label">邮箱</span>
+                            <span>info@zhigantech.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 杭州智感科技有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+    <script>
+    document.querySelectorAll('.cases-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.cases-tab').forEach(function(t) { t.classList.remove('active'); });
+            this.classList.add('active');
+            var panel = document.querySelector('.cases-panel[data-panel="' + this.getAttribute('data-tab') + '"]');
+            if (panel) {
+                document.querySelectorAll('.cases-panel').forEach(function(p) { p.classList.remove('active'); });
+                panel.classList.add('active');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

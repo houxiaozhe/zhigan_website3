@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杭州智感科技 - 工业视觉检测设备制造商</title>
+    <meta name="description" content="杭州智感科技成立于2012年，专注于工业视觉检测领域，以AI视觉技术为高端制造提供精准、高效、稳定的自动化检测方案。">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+    /* ─── 案例 Mega Menu ─── */
+    .nav-dropdown-cases .nav-submenu {
+        background: #404040;
+        padding: 0;
+        justify-content: flex-start;
+    }
+    .cases-mega-inner {
+        display: flex;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 40px;
+        gap: 0;
+    }
+    .cases-tabs {
+        display: flex;
+        flex-direction: column;
+        width: 180px;
+        flex-shrink: 0;
+        padding: 24px 0;
+        border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .cases-tab {
+        padding: 12px 20px;
+        font-size: 0.88rem;
+        color: rgba(255,255,255,0.7);
+        cursor: pointer;
+        border-radius: 6px;
+        margin: 2px 8px;
+        transition: all 0.15s;
+        white-space: nowrap;
+    }
+    .cases-tab:hover {
+        color: #fff;
+        background: rgba(255,255,255,0.08);
+    }
+    .cases-tab.active {
+        color: #fff;
+        background: rgba(255,255,255,0.15);
+        font-weight: 600;
+    }
+    .cases-panels {
+        flex: 1;
+        padding: 24px 32px;
+    }
+    .cases-panel {
+        display: none;
+    }
+    .cases-panel.active {
+        display: block;
+    }
+    .cases-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px 24px;
+    }
+    .cases-item {
+        font-size: 0.85rem;
+        color: rgba(255,255,255,0.75);
+        text-decoration: none;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        transition: color 0.15s;
+    }
+    .cases-item:hover {
+        color: #fff;
+    }
+    @media (max-width: 900px) {
+        .cases-mega-inner { flex-direction: column; padding: 0 20px; }
+        .cases-tabs { flex-direction: row; width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 12px 0; }
+        .cases-tab { padding: 8px 16px; }
+        .cases-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">智感科技</span>
+                <span class="logo-en">ZHIGAN TECH</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link">首页</a>
+                <a href="about.html" class="nav-link">关于我们</a>
+                <div class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-link">产品</a>
+                    <div class="nav-submenu">
+                        <a href="products-metal.html" class="nav-submenu-item">金属包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">磁性材料</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">其他包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">军工产品</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown nav-dropdown-cases">
+                    <a href="javascript:void(0)" class="nav-link">案例</a>
+                    <div class="nav-submenu cases-mega">
+                        <div class="cases-mega-inner">
+                            <div class="cases-tabs">
+                                <div class="cases-tab active" data-tab="metal">金属包装行业</div>
+                                <div class="cases-tab" data-tab="magnetic">磁性材料行业</div>
+                                <div class="cases-tab" data-tab="other">其他包装行业</div>
+                                <div class="cases-tab" data-tab="military">军工行业</div>
+                            </div>
+                            <div class="cases-panels">
+                                <div class="cases-panel active" data-panel="metal">
+                                    <div class="cases-grid">
+                                        <a href="case-metal-cap.html" class="cases-item">基础盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">易开盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">喷雾盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">奶粉罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">金属罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">条码识别检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">焊缝检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">印铁彩印检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="magnetic">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼尺寸、外观检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼六面体检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">色差闪测</a>
+                                        <a href="javascript:void(0)" class="cases-item">充磁极性检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">三维闪测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="other">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">医药盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">OCR-批次信息采集系统</a>
+                                        <a href="javascript:void(0)" class="cases-item">电池盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">纸容器视觉检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="military">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">火箭电连接器性能检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">射孔弹尺寸检测</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="news.html" class="nav-link">资讯</a>
+                <a href="contact.html" class="nav-link">联系我们</a>
+            </nav>
+            <a href="contact.html" class="nav-consult-btn">立即咨询</a>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 首屏 Banner ==================== -->
+    <section class="hero" id="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="assets/hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title fade-up">工业视觉检测 · 智领智造未来</h1>
+            <p class="hero-subtitle fade-up">以AI视觉技术，为高端制造提供精准、高效、稳定的自动化检测方案</p>
+            <div class="hero-buttons fade-up">
+                <a href="#industries" class="btn btn-primary">了解方案</a>
+                <a href="contact.html" class="btn btn-outline">立即咨询</a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>向下滚动</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 产品中心 - 大图轮播 ==================== -->
+    <section class="section products-carousel-section" id="products">
+        <div class="carousel-wrapper">
+            <div class="carousel-header">
+                <div class="section-label">PRODUCTS</div>
+                <h2 class="section-title">产品中心</h2>
+                <p class="section-desc">工业视觉检测设备专家</p>
+            </div>
+
+            <div class="product-carousel fade-up" id="productCarousel">
+                <div class="carousel-track" id="carouselTrack">
+
+                    <div class="carousel-item" data-index="0">
+                        <div class="item-image-wrap">
+                            <img src="product-images/p1_metal_cap.jpg" alt="金属底盖缺陷检测设备">
+                        </div>
+                        <div class="item-content">
+                            <span class="item-category">包装行业</span>
+                            <h3 class="item-title">金属底盖缺陷检测设备</h3>
+                            <p class="item-desc">金属底盖表面划痕、变形、脏污瑕疵在线检测，适配高速产线，提升质检效率。</p>
+                            <div class="item-seo">金属底盖缺陷检测设备 | 视觉检测 | 工业检测设备</div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item" data-index="1">
+                        <div class="item-image-wrap">
+                            <img src="product-images/p2_can_contamination.jpg" alt="金属罐内异物检测设备">
+                        </div>
+                        <div class="item-content">
+                            <span class="item-category">包装行业</span>
+                            <h3 class="item-title">金属罐内异物检测设备</h3>
+                            <p class="item-desc">智能检测罐体内部异物杂质，保障包装生产品质，守护食品安全。</p>
+                            <div class="item-seo">金属罐内异物检测设备 | X光检测 | 工业视觉检测</div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item" data-index="2">
+                        <div class="item-image-wrap">
+                            <img src="product-images/p3_tilt_detect.jpg" alt="金属罐倒罐检测设备">
+                        </div>
+                        <div class="item-content">
+                            <span class="item-category">包装行业</span>
+                            <h3 class="item-title">金属罐倒罐检测设备</h3>
+                            <p class="item-desc">自动识别倒罐、斜罐，实时分拣，稳定产线生产，降低人工复检成本。</p>
+                            <div class="item-seo">金属罐倒罐检测设备 | 自动分拣 | 视觉检测设备</div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item" data-index="4">
+                        <div class="item-image-wrap">
+                            <img src="product-images/p5_ink_check.jpg" alt="喷码字符检测设备">
+                        </div>
+                        <div class="item-content">
+                            <span class="item-category">包装行业</span>
+                            <h3 class="item-title">喷码字符检测设备</h3>
+                            <p class="item-desc">检测喷码完整性、清晰度，自动比对标准字符，保障产品标识合规，降低漏检率。</p>
+                            <div class="item-seo">喷码字符检测设备 | OCR识别 | 工业视觉检测</div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item" data-index="5">
+                        <div class="item-image-wrap">
+                            <img src="product-images/p6_mag_size.jpg" alt="磁材尺寸外观检测设备">
+                        </div>
+                        <div class="item-content">
+                            <span class="item-category">磁性材料</span>
+                            <h3 class="item-title">磁材尺寸外观检测设备</h3>
+                            <p class="item-desc">磁材尺寸精密测量，同步检测外观各类缺陷，一机多用，提升检测效率。</p>
+                            <div class="item-seo">磁材尺寸检测设备 | 外观检测 | 视觉检测设备</div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item" data-index="6">
+                        <div class="item-image-wrap">
+                            <img src="product-images/p7_mag_ai.jpg" alt="磁材六面AI全检设备">
+                        </div>
+                        <div class="item-content">
+                            <span class="item-category">磁性材料</span>
+                            <h3 class="item-title">磁材六面AI全检设备</h3>
+                            <p class="item-desc">AI视觉六面全检，全方位检测磁材外观瑕疵，智能分类，高效替代人工目检。</p>
+                            <div class="item-seo">磁材AI检测设备 | 六面全检 | 智能缺陷识别</div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item" data-index="7">
+                        <div class="item-image-wrap">
+                            <img src="product-images/p8_mag_combo.jpg" alt="磁材检测包装一体机">
+                        </div>
+                        <div class="item-content">
+                            <span class="item-category">磁性材料</span>
+                            <h3 class="item-title">磁材检测包装一体机</h3>
+                            <p class="item-desc">磁材检测分拣包装一体化，降人工、提产能，自动化程度高，适配智能化产线。</p>
+                            <div class="item-seo">磁材检测包装一体机 | 自动化检测 | 智能包装设备</div>
+                        </div>
+                    </div>
+
+
+                    <div class="carousel-item" data-index="8">
+                        <div class="item-image-wrap">
+                            <img src="product-images/p9_flash.jpg" alt="高精度闪测仪">
+                        </div>
+                        <div class="item-content">
+                            <span class="item-category">磁性材料</span>
+                            <h3 class="item-title">高精度闪测仪</h3>
+                            <p class="item-desc">快速全景测量，高精度检测，适配多类工件，大幅缩短检测时间。</p>
+                            <div class="item-seo">高精度闪测仪 | 快速测量 | 工业检测设备</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="carousel-arrow carousel-arrow-left" id="carouselPrev">‹</button>
+                <button class="carousel-arrow carousel-arrow-right" id="carouselNext">›</button>
+
+
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 行业方案 - 蔚来图文交错版 ==================== -->
+    <section class="section industries-alt-section" id="industries">
+        <div class="section-header fade-up">
+            <div class="section-label">INDUSTRIES</div>
+            <h2 class="section-title">四大行业解决方案</h2>
+            <p class="section-desc">专注高端制造，量身定制检测方案</p>
+        </div>
+
+        <!-- 第1个行业：左图右文 -->
+        <div class="industry-row fade-up">
+            <div class="industry-row__image">
+                <img src="product-images/industry_packaging.jpg" alt="包装行业视觉检测" loading="lazy">
+            </div>
+            <div class="industry-row__content">
+                <span class="industry-row__label">01 / 包装行业</span>
+                <h3 class="industry-row__title">金属包装自动化检测专家</h3>
+                <p class="industry-row__desc">聚焦金属包装自动化视觉检测，解决表面缺陷、异物、喷码识别等生产难题，适配高速产线，运行稳定高效。</p>
+                <div class="industry-row__seo">包装行业视觉检测设备 | 金属包装检测 | 自动化检测方案</div>
+            </div>
+        </div>
+
+        <!-- 第2个行业：左文右图 -->
+        <div class="industry-row industry-row--reverse fade-up">
+            <div class="industry-row__image">
+                <img src="product-images/industry_magnetic.jpg" alt="磁性材料行业视觉检测" loading="lazy">
+            </div>
+            <div class="industry-row__content">
+                <span class="industry-row__label">02 / 磁性材料行业</span>
+                <h3 class="industry-row__title">磁材全流程高精度检测方案</h3>
+                <p class="industry-row__desc">提供磁材尺寸、外观高精度检测，支持六面 AI 全检与检测包装一体化，有效提升产品良品率。</p>
+                <div class="industry-row__seo">磁性材料检测设备 | 磁材AI全检 | 视觉检测</div>
+            </div>
+        </div>
+
+        <!-- 第3个行业：左图右文 -->
+        <div class="industry-row fade-up">
+            <div class="industry-row__image">
+                <img src="product-images/industry_electronic.jpg" alt="电子行业视觉检测" loading="lazy">
+            </div>
+            <div class="industry-row__content">
+                <span class="industry-row__label">03 / 电子行业</span>
+                <h3 class="industry-row__title">精密电子元器件检测方案</h3>
+                <p class="industry-row__desc">针对精密电子元器件打造视觉检测方案，满足高精度、高稳定、高洁净度的现代化生产标准。</p>
+                <div class="industry-row__seo">电子行业视觉检测 | 精密元器件检测 | 工业检测</div>
+            </div>
+        </div>
+
+        <!-- 第4个行业：左文右图 -->
+        <div class="industry-row industry-row--reverse fade-up">
+            <div class="industry-row__image">
+                <img src="product-images/industry_military.jpg" alt="军工行业视觉检测" loading="lazy">
+            </div>
+            <div class="industry-row__content">
+                <span class="industry-row__label">04 / 军工行业</span>
+                <h3 class="industry-row__title">军工级高可靠视觉检测设备</h3>
+                <p class="industry-row__desc">遵循军工高标准质量要求，搭载高可靠视觉检测设备，严控品质，保障产品稳定性与使用安全性。</p>
+                <div class="industry-row__seo">军工行业视觉检测 | 高可靠检测设备 | 质量控制</div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== 关于我们 - 蔚来深色科技版 ==================== -->
+    <section class="section about-dark-section" id="about">
+        <div class="about-dark-inner">
+            <div class="about-dark-header fade-up">
+                <div class="about-dark-label">ABOUT US</div>
+                <h2 class="about-dark-title">关于智感科技</h2>
+            </div>
+            <div class="about-dark-image fade-up">
+                <img src="product-images/about_building.jpg" alt="杭州智感科技">
+            </div>
+            <div class="about-dark-content fade-up">
+                <p class="about-dark-text">杭州智感科技创立于2012年，深耕工业视觉检测领域，是集研发、生产、销售、服务于一体的高新技术企业。</p>
+                <p class="about-dark-text">依托自主视觉算法与AI检测核心技术，提供外观缺陷检测、精密尺寸测量、智能分拣一站式解决方案，助力制造企业提质增效、降本升级，推动工业智能制造发展。</p>
+                <div class="about-dark-stats">
+                    <div class="about-stat">
+                        <div class="about-stat__number">2012</div>
+                        <div class="about-stat__label">创立年份</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat__number"><span id="years-count">13</span>+</div>
+                        <div class="about-stat__label">年行业深耕</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat__number">4</div>
+                        <div class="about-stat__label">大服务行业</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 核心优势 - 蔚来非对称网格 ==================== -->
+    <section class="section advantages-img-section" id="advantages">
+        <div class="advantages-img-header">
+            <div class="section-label">ADVANTAGES</div>
+            <h2 class="section-title">核心优势</h2>
+            <p class="section-desc">技术立身，服务为本</p>
+        </div>
+
+        <!-- 非对称网格：上行左2/3右1/3，下行三列 -->
+        <div class="advantages-asymmetric-grid">
+            <!-- 1. 上行左侧大图 (2:1比例) -->
+            <div class="adv-grid-item adv-grid-item--big fade-up">
+                <div class="adv-card">
+                    <div class="adv-card__img">
+                        <img src="product-images/adv1.jpg" alt="自研视觉算法" loading="lazy">
+                    </div>
+                    <div class="adv-card__body">
+                        <h3 class="adv-card__title">自研视觉算法</h3>
+                        <p class="adv-card__desc">自研核心视觉算法，提升工业检测精度与运行效率</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 上行右侧上下两张小图 -->
+            <div class="adv-grid-item adv-grid-item--small-stack fade-up">
+                <div class="adv-card">
+                    <div class="adv-card__img">
+                        <img src="product-images/adv2.jpg" alt="AI深度学习" loading="lazy">
+                    </div>
+                    <div class="adv-card__body">
+                        <h3 class="adv-card__title">AI深度学习</h3>
+                        <p class="adv-card__desc">依托AI深度学习技术，智能识别缺陷，持续迭代升级</p>
+                    </div>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-card__img">
+                        <img src="product-images/adv3.jpg" alt="多年行业经验" loading="lazy">
+                    </div>
+                    <div class="adv-card__body">
+                        <h3 class="adv-card__title">多年行业经验</h3>
+                        <p class="adv-card__desc">深耕工业视觉检测<span id="years-desc">13</span>年，沉淀海量落地应用案例</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 下行第一列 -->
+            <div class="adv-grid-item fade-up">
+                <div class="adv-card">
+                    <div class="adv-card__img">
+                        <img src="product-images/adv4.jpg" alt="高速在线检测" loading="lazy">
+                    </div>
+                    <div class="adv-card__body">
+                        <h3 class="adv-card__title">高速在线检测</h3>
+                        <p class="adv-card__desc">适配工业高速产线，实现24小时不间断在线检测</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 下行第二列 -->
+            <div class="adv-grid-item fade-up">
+                <div class="adv-card">
+                    <div class="adv-card__img">
+                        <img src="product-images/adv5.jpg" alt="一站式定制服务" loading="lazy">
+                    </div>
+                    <div class="adv-card__body">
+                        <h3 class="adv-card__title">一站式定制服务</h3>
+                        <p class="adv-card__desc">按需定制检测方案，全流程一站式落地交付</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 下行第三列 -->
+            <div class="adv-grid-item fade-up">
+                <div class="adv-card">
+                    <div class="adv-card__img">
+                        <img src="product-images/adv6.jpg" alt="全周期专业服务" loading="lazy">
+                    </div>
+                    <div class="adv-card__body">
+                        <h3 class="adv-card__title">全周期专业服务</h3>
+                        <p class="adv-card__desc">涵盖远程运维、售后巡检、设备升级，保障稳定生产</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 底部 ==================== -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">智感科技</h3>
+                    <p class="footer-tagline">工业视觉检测设备制造商</p>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-list">
+                        <li>
+                            <span class="footer-label" style="flex-shrink:0;">地址</span>
+                            <span>浙江省杭州市余杭区余杭街道钱学森路与智溢路交叉口海创福智中心2幢4层</span>
+                        </li>
+                        <li>
+                            <span class="footer-label">电话</span>
+                            <span>0571-87607561</span>
+                        </li>
+                        <li>
+                            <span class="footer-label">邮箱</span>
+                            <span>info@zhigantech.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 杭州智感科技有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+    <script>
+    document.querySelectorAll('.cases-tab').forEach(function(tab) {
+        tab.addEventListener('mouseenter', function() {
+            document.querySelectorAll('.cases-tab').forEach(function(t) { t.classList.remove('active'); });
+            document.querySelectorAll('.cases-panel').forEach(function(p) { p.classList.remove('active'); });
+            tab.classList.add('active');
+            var panel = document.querySelector('.cases-panel[data-panel="' + tab.getAttribute('data-tab') + '"]');
+            if (panel) panel.classList.add('active');
+        });
+    });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var years = new Date().getFullYear() - 2012;
+        var el1 = document.getElementById('years-count');
+        var el2 = document.getElementById('years-desc');
+        if (el1) el1.textContent = years;
+        if (el2) el2.textContent = years;
+    });
+    </script>
+</body>
+</html>

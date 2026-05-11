@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我们 - 杭州智感科技</title>
+  <meta name="description" content="杭州智感科技联系方式，0571-87607561，专业团队随时为您服务。">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    /* ─── 页面主体 ─── */
+    .page-wrap { padding-top: 72px; }
+
+    /* ─── 英雄区 ─── */
+    .page-hero {
+      position: relative;
+      height: 420px;
+      background: #F5E6D3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url("assets/contact-hero.jpg") center/cover no-repeat;
+    }
+    .page-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255, 248, 220, 0.15), rgba(210, 180, 140, 0.2));
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .page-hero .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 12px;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+    .page-hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ─── 联系内容区 ─── */
+    .contact-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    /* ─── 上部：40%电话 + 60%图片 ─── */
+    .contact-hero-grid {
+      display: grid;
+      grid-template-columns: 40% 60%;
+      gap: 0;
+      border-radius: 0px;
+      overflow: hidden;
+      margin-bottom: 48px;
+      background: #F5F7FA;
+    }
+    .contact-hero-left {
+      padding: 60px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contact-hero-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #999;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .contact-hero-phone {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      color: #0071E3;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .contact-hero-phone a { color: inherit; text-decoration: none; }
+    .contact-hero-sub {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.6;
+    }
+    .contact-hero-right {
+      position: relative;
+      overflow: hidden;
+      max-height: 320px;
+    }
+    .contact-hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      max-height: 320px;
+    }
+
+    /* ─── 下部：三栏卡片 ─── */
+    .contact-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .contact-card {
+      background: #fff;
+      border: 1.5px solid #F0F0F0;
+      border-radius: 0px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .contact-card:hover {
+      border-color: #0071E3;
+      box-shadow: 0 8px 32px rgba(0,113,227,0.1);
+    }
+    .contact-card-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(0,113,227,0.08);
+      border-radius: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .contact-card-icon svg { width: 24px; height: 24px; color: #0071E3; }
+    .contact-card-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0071E3;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .contact-card-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1A1A1A;
+      margin-bottom: 4px;
+    }
+    .contact-card-title {
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 16px;
+    }
+    .contact-card-phone {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0071E3;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+    .contact-card-phone:hover { text-decoration: underline; }
+    .contact-card-qr {
+      margin-top: 12px;
+    }
+    .contact-card-qr img {
+      width: 100px;
+      height: 100px;
+      border-radius: 0px;
+      display: block;
+    }
+    .contact-card-qr-label {
+      font-size: 0.72rem;
+      color: #999;
+      margin-top: 8px;
+    }
+
+    /* ─── 响应式 ─── */
+    /* ─── 地址地图 ─── */
+    .contact-address-block {
+      margin-top: 24px;
+      background: #fff;
+      border: 1.5px solid #F0F0F0;
+      border-radius: 0px;
+      overflow: hidden;
+    }
+    .contact-address-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      min-height: 260px;
+    }
+    .contact-address-info {
+      padding: 40px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contact-address-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0071E3;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .contact-address-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1A1A1A;
+      margin-bottom: 12px;
+    }
+    .contact-address-text {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.7;
+    }
+    .contact-address-map {
+      background: #F5F7FA;
+      position: relative;
+    }
+    .contact-address-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      min-height: 260px;
+    }
+
+    @media (max-width: 900px) {
+      .contact-hero-grid { grid-template-columns: 1fr; }
+      .contact-hero-right { max-height: 240px; }
+      .contact-cards-grid { grid-template-columns: 1fr; gap: 16px; }
+      .contact-section { padding: 48px 20px 60px; }
+      .contact-address-inner { grid-template-columns: 1fr; }
+      .contact-address-map { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航栏 -->
+      <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">智感科技</span>
+                <span class="logo-en">ZHIGAN TECH</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="about.html" class="nav-link">关于我们</a>
+                <div class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-link">产品</a>
+                    <div class="nav-submenu">
+                        <a href="products-metal.html" class="nav-submenu-item">金属包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">磁性材料</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">其他包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">军工产品</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown nav-dropdown-cases">
+                    <a href="javascript:void(0)" class="nav-link">案例</a>
+                    <div class="nav-submenu cases-mega">
+                        <div class="cases-mega-inner">
+                            <div class="cases-tabs">
+                                <div class="cases-tab active" data-tab="metal">金属包装行业</div>
+                                <div class="cases-tab" data-tab="magnetic">磁性材料行业</div>
+                                <div class="cases-tab" data-tab="other">其他包装行业</div>
+                                <div class="cases-tab" data-tab="military">军工行业</div>
+                            </div>
+                            <div class="cases-panels">
+                                <div class="cases-panel active" data-panel="metal">
+                                    <div class="cases-grid">
+                                        <a href="case-metal-cap.html" class="cases-item">基础盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">易开盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">喷雾盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">奶粉罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">金属罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">条码识别检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">焊缝检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">印铁彩印检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="magnetic">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼尺寸、外观检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼六面体检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">色差闪测</a>
+                                        <a href="javascript:void(0)" class="cases-item">充磁极性检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">三维闪测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="other">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">医药盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">OCR-批次信息采集系统</a>
+                                        <a href="javascript:void(0)" class="cases-item">电池盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">纸容器视觉检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="military">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">火箭电连接器性能检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">射孔弹尺寸检测</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="news.html" class="nav-link">资讯</a>
+                <a href="contact.html" class="nav-link active">联系我们</a>
+            </nav>
+            <a href="contact.html" class="nav-consult-btn">立即咨询</a>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+  <div class="page-wrap">
+    <!-- 英雄区 -->
+    <section class="page-hero">
+      <div class="page-hero-bg"></div>
+      <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
+        <div class="page-hero-content fade-up">
+          <div class="section-label">CONTACT</div>
+          <h1>联系我们</h1>
+          <p>专业团队随时为您服务，欢迎垂询</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系内容 -->
+    <section class="contact-section">
+
+      <!-- 上部：40%电话 + 60%员工图 -->
+      <div class="contact-hero-grid">
+        <div class="contact-hero-left">
+          <div class="contact-hero-label">全国客服热线</div>
+          <div class="contact-hero-phone">
+            <a href="tel:0571-87607561">0571-87607561</a>
+          </div>
+          <div class="contact-hero-sub">
+            工作日 9:00 - 17:30<br>
+            期待您的来电，我们将在第一时间为您服务
+          </div>
+        </div>
+        <div class="contact-hero-right">
+          <img src="assets/contact-team.jpg" alt="智感科技员工">
+        </div>
+      </div>
+
+      <!-- 下部：三栏卡片 -->
+      <div class="contact-cards-grid">
+
+        <!-- 金属包装行业 -->
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M9 3v18M3 9h6M3 15h6"/>
+            </svg>
+          </div>
+          <div class="contact-card-tag">行业销售</div>
+          <div class="contact-card-name">李经理</div>
+          <div class="contact-card-title">金属包装行业</div>
+          <a href="tel:1528813153" class="contact-card-phone">152 5881 3153</a>
+        </div>
+
+        <!-- 磁性材料行业 -->
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5V12h3l-4 6 4 6h-3v2.5a4 4 0 1 1-8 0V12H5L9 6 5 0h3V2z"/>
+            </svg>
+          </div>
+          <div class="contact-card-tag">行业销售</div>
+          <div class="contact-card-name">华经理</div>
+          <div class="contact-card-title">磁性材料行业</div>
+          <a href="tel:13777386892" class="contact-card-phone">137 7738 6892</a>
+        </div>
+
+        <!-- 官方公众号 -->
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <path d="M8 12h.01M12 12h.01M16 12h.01"/>
+              <path d="M6 8c1.5 1 2.5 1 4 0s2.5-1 4 0 2.5 1 4 0"/>
+            </svg>
+          </div>
+          <div class="contact-card-tag">官方公众号</div>
+          <div class="contact-card-name">智感科技</div>
+          <div class="contact-card-title">获取最新资讯与动态</div>
+          <div class="contact-card-qr">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F5F7FA'/%3E%3Ctext x='50' y='55' font-size='10' fill='%23AAA' text-anchor='middle' font-family='sans-serif'%3E官方公众号%3C/text%3E%3C/svg%3E" alt="官方公众号二维码">
+            <div class="contact-card-qr-label">扫码关注获取更多资讯</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 地址地图 -->
+      <div class="contact-address-block">
+        <div class="contact-address-inner">
+          <div class="contact-address-info">
+            <div class="contact-address-tag">公司地址</div>
+            <div class="contact-address-title">杭州智感科技有限公司</div>
+            <div class="contact-address-text">
+              浙江省杭州市余杭区<br>
+              余杭街道钱学森路与智溢路交叉口<br>
+              海创福智中心2幢4层
+            </div>
+          </div>
+          <div class="contact-address-map" id="osm-map" style="width:100%;height:100%;min-height:260px;"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- 底部 -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="footer-logo">智感科技</h3>
+          <p class="footer-tagline">工业视觉检测设备制造商</p>
+        </div>
+        <div class="footer-contact">
+          <h4 class="footer-title">联系我们</h4>
+          <ul class="footer-list">
+            <li>
+              <span class="footer-label">地址</span>
+              <span>浙江省杭州市余杭区余杭街道钱学森路与智溢路交叉口海创福智中心2幢4层</span>
+            </li>
+            <li>
+              <span class="footer-label">电话</span>
+              <span>0571-87607561</span>
+            </li>
+            <li>
+              <span class="footer-label">邮箱</span>
+              <span>info@zhigantech.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 杭州智感科技有限公司 版权所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var map = L.map('osm-map').setView([30.28, 119.95], 15);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+      L.marker([30.28, 119.95]).addTo(map)
+        .bindPopup('杭州智感科技有限公司<br>海创福智中心2幢4层');
+    });
+  </script>
+
+    <script>
+    document.querySelectorAll('.cases-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.cases-tab').forEach(function(t) { t.classList.remove('active'); });
+            this.classList.add('active');
+            var panel = document.querySelector('.cases-panel[data-panel="' + this.getAttribute('data-tab') + '"]');
+            if (panel) {
+                document.querySelectorAll('.cases-panel').forEach(function(p) { p.classList.remove('active'); });
+                panel.classList.add('active');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

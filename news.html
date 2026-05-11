@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资讯中心 - 杭州智感科技</title>
+  <meta name="description" content="杭州智感科技资讯中心，涵盖公司动态、行业资讯、技术前沿、媒体报道等内容。">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===== News Page ===== */
+    .page-hero {
+      position: relative;
+      height: 420px !important;
+      min-height: 420px !important;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #0071E3 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url("assets/news-hero.jpg") center/cover no-repeat;
+      opacity: 0.5;
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .page-hero .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 12px;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--color-text-light);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+    .page-hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.85);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .news-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 40px 0 30px;
+      flex-wrap: wrap;
+    }
+    .news-tabs .tab-btn {
+      padding: 10px 28px;
+      border: 1.5px solid #0071E3;
+      border-radius: 30px;
+      background: transparent;
+      color: #0071E3;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+    .news-tabs .tab-btn.active, .news-tabs .tab-btn:hover { background: #0071E3; color: #fff; }
+    .tab-select-wrap { display: none; }
+    .tab-select { width: 100%; max-width: 400px; margin: 0 auto; padding: 10px 16px; border: 1.5px solid #0071E3; border-radius: 8px; font-size: 1rem; color: #0071E3; background: #fff; cursor: pointer; appearance: none; }
+
+    .news-grid { display: flex; flex-direction: column; gap: 16px; padding: 0 0 40px; }
+
+    /* Pagination */
+    .news-pagination { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 0 0 60px; flex-wrap: wrap; }
+    .news-pagination button {
+      min-width: 36px; height: 36px; border-radius: 8px; border: 1.5px solid #E0E0E0;
+      background: #fff; color: #666; font-size: 14px; cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; padding: 0 10px;
+    }
+    .news-pagination button:hover:not(:disabled) { border-color: #0071E3; color: #0071E3; }
+    .news-pagination button.active { background: #0071E3; border-color: #0071E3; color: #fff; }
+    .news-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .news-pagination .page-info { font-size: 13px; color: #999; padding: 0 8px; }
+
+    .news-card {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background: #fff;
+      border-radius: 12px;
+      border-left: 3px solid #D8D8D8;
+      box-shadow: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .news-card:hover { border-left-color: #0071E3; box-shadow: 0 4px 20px rgba(0,113,227,0.12); }
+    .news-card:hover .news-card-img img { transform: scale(1.02); }
+
+    .news-card-img {
+      width: 180px;
+      height: 120px;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #0071E3 100%);
+    }
+    .news-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; display: block; }
+    .news-type-tag { position: absolute; top: 8px; left: 8px; padding: 2px 8px; background: rgba(255,255,255,0.92); color: #0071E3; font-size: 0.68rem; border-radius: 20px; font-weight: 600; }
+
+    .news-card-content { flex: 1; padding: 18px 16px 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+    .news-date { font-size: 0.75rem; color: #999; }
+    .news-title { font-size: 1rem; font-weight: 700; color: #1A1A1A; line-height: 1.4; }
+    .news-summary { font-size: 0.82rem; color: #666; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .news-card-arrow { padding: 0 20px 0 12px; flex-shrink: 0; font-size: 0.8rem; color: #0071E3; white-space: nowrap; }
+
+    @media (max-width: 768px) {
+      .news-tabs { display: flex !important; }
+      .tab-select-wrap { display: none !important; }
+      .news-card { flex-direction: column; }
+      .news-card-img { width: 100%; height: auto; aspect-ratio: 16/9; }
+      .news-card-content { padding: 14px 16px 16px; gap: 6px; }
+      .news-title { font-size: 1rem; }
+      .news-summary { font-size: 0.82rem; -webkit-line-clamp: 3; }
+      .news-card-arrow { font-size: 0.8rem; padding: 7px 14px; }
+    }
+    @media (max-width: 480px) {
+      .page-hero h1 { font-size: 2rem; }
+      .news-tabs { padding: 24px 12px 16px; gap: 4px; }
+      .news-tabs .tab-btn { padding: 7px 14px; font-size: 0.85rem; border-radius: 20px; }
+      .news-grid { padding: 0 12px 32px; gap: 14px; }
+      .news-card-img { aspect-ratio: 4/3; }
+      .news-card-content { padding: 12px 12px 14px; gap: 5px; }
+      .news-title { font-size: 0.95rem; }
+      .news-summary { font-size: 0.8rem; -webkit-line-clamp: 2; }
+      .news-card-arrow { font-size: 0.78rem; padding: 6px 12px; }
+    }
+
+      </style>
+</head>
+<body>
+
+<!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">智感科技</span>
+                <span class="logo-en">ZHIGAN TECH</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="about.html" class="nav-link">关于我们</a>
+                <div class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-link">产品</a>
+                    <div class="nav-submenu">
+                        <a href="products-metal.html" class="nav-submenu-item">金属包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">磁性材料</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">其他包装</a>
+                        <a href="javascript:void(0)" class="nav-submenu-item">军工产品</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown nav-dropdown-cases">
+                    <a href="javascript:void(0)" class="nav-link">案例</a>
+                    <div class="nav-submenu cases-mega">
+                        <div class="cases-mega-inner">
+                            <div class="cases-tabs">
+                                <div class="cases-tab active" data-tab="metal">金属包装行业</div>
+                                <div class="cases-tab" data-tab="magnetic">磁性材料行业</div>
+                                <div class="cases-tab" data-tab="other">其他包装行业</div>
+                                <div class="cases-tab" data-tab="military">军工行业</div>
+                            </div>
+                            <div class="cases-panels">
+                                <div class="cases-panel active" data-panel="metal">
+                                    <div class="cases-grid">
+                                        <a href="case-metal-cap.html" class="cases-item">基础盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">易开盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">喷雾盖检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">奶粉罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">金属罐检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">条码识别检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">焊缝检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">印铁彩印检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="magnetic">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼尺寸、外观检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">钕铁硼六面体检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">色差闪测</a>
+                                        <a href="javascript:void(0)" class="cases-item">充磁极性检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">三维闪测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="other">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">医药盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">OCR-批次信息采集系统</a>
+                                        <a href="javascript:void(0)" class="cases-item">电池盖外观缺陷检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">纸容器视觉检测</a>
+                                    </div>
+                                </div>
+                                <div class="cases-panel" data-panel="military">
+                                    <div class="cases-grid">
+                                        <a href="javascript:void(0)" class="cases-item">火箭电连接器性能检测</a>
+                                        <a href="javascript:void(0)" class="cases-item">射孔弹尺寸检测</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="news.html" class="nav-link active">资讯</a>
+                <a href="contact.html" class="nav-link">联系我们</a>
+            </nav>
+            <a href="contact.html" class="nav-consult-btn">立即咨询</a>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="page-wrap">
+<!-- Hero -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container" style="max-width:1200px;margin:0 auto;padding:0 40px;">
+    <div class="page-hero-content fade-up">
+      <div class="section-label">NEWS</div>
+    <h1>资讯中心</h1>
+    <p>公司动态 · 行业资讯 · 技术前沿 · 媒体报道</p>
+  </div>
+</section>
+</div><!-- /page-wrap -->
+
+<!-- Tabs -->
+<div class="container">
+  <div class="news-tabs" id="tabBtns">
+    <button class="tab-btn active" data-tab="company">公司动态</button>
+    <button class="tab-btn" data-tab="industry">行业资讯</button>
+    <button class="tab-btn" data-tab="tech">技术前沿</button>
+    <button class="tab-btn" data-tab="media">媒体报道</button>
+  </div>
+<div class="news-grid" id="newsGrid"></div>
+  <div class="news-pagination" id="newsPagination"></div>
+</div>
+
+<!-- Footer -->
+<!-- ==================== 底部 ==================== -->
+    
+
+
+
+
+<footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">智感科技</h3>
+                    <p class="footer-tagline">工业视觉检测设备制造商</p>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-list">
+                        <li>
+                            <span class="footer-label" style="flex-shrink:0;">地址</span>
+                            <span>浙江省杭州市余杭区余杭街道钱学森路与智溢路交叉口海创福智中心2幢4层</span>
+                        </li>
+                        <li>
+                            <span class="footer-label">电话</span>
+                            <span>0571-87607561</span>
+                        </li>
+                        <li>
+                            <span class="footer-label">邮箱</span>
+                            <span>info@zhigantech.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 杭州智感科技有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+
+
+
+<script>
+var tabToCategory = {
+  company: '公司动态',
+  industry: '行业资讯',
+  tech: '技术前沿',
+  media: '媒体报道'
+};
+
+var _newsTab = 'company';
+var _newsPage = 1;
+var _pageSize = 8;
+
+function renderNews(tab, page) {
+  _newsTab = tab;
+  _newsPage = page || 1;
+  var grid = document.getElementById('newsGrid');
+  if (!grid) return;
+  var cat = tabToCategory[tab] || '';
+  var url = '/api/news?page=' + _newsPage + '&limit=' + _pageSize;
+  if (cat) url += '&category=' + encodeURIComponent(cat);
+  grid.innerHTML = '<div style="text-align:center;padding:60px;color:#999;">加载中...</div>';
+  fetch(url)
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      var items = (res.data && res.data.items) || [];
+      var total = (res.data && res.data.total) || 0;
+      console.log('renderNews', tab, page, 'items:', items.length, 'total:', total);
+      var totalPages = Math.max(1, Math.ceil(total / _pageSize));
+      if (page > totalPages) page = 1;
+      grid.innerHTML = items.map(function(item) {
+        var img = item.image_url || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 260%27 fill=%27%23E5E7EB%27%3E%3Crect width=%27400%27 height=%27260%27/%3E%3Ctext x=%27200%27 y=%27130%27 text-anchor=%27middle%27 font-size=%2714%27 fill=%27%239CA3AF%27%3E%E6%9A%82%E6%97%A0%E5%B0%81%E9%9D%A2%3C/text%3E%3C/svg%3E';
+        var date = item.date ? item.date.substring(0, 10) : '';
+        return '<div class="news-card fade-up" data-id="' + item.id + '">' +
+          '<div class="news-card-img"><img src="' + img + '" alt="" loading="lazy"><span class="news-type-tag">' + (item.category || '') + '</span></div>' +
+          '<div class="news-card-content"><div class="news-date">' + date + '</div><div class="news-title">' + item.title + '</div><div class="news-summary">' + (item.summary || '') + '</div></div>' +
+          '<div class="news-card-arrow">了解更多 →</div>' +
+        '</div>';
+      }).join('');
+
+      // Render pagination
+      var pagDiv = document.getElementById('newsPagination');
+      if (pagDiv) {
+        if (totalPages <= 1) {
+          pagDiv.innerHTML = '';
+        } else {
+          var html = '<button ' + (_newsPage <= 1 ? 'disabled' : '') + ' onclick="goPage(' + String(_newsPage - 1) + ')">&lt;</button>';
+          var startPage = Math.max(1, _newsPage - 2);
+          var endPage = Math.min(totalPages, _newsPage + 2);
+          if (endPage - startPage < 4) {
+            if (startPage === 1) endPage = Math.min(totalPages, startPage + 4);
+            else startPage = Math.max(1, endPage - 4);
+          }
+          for (var p = startPage; p <= endPage; p++) {
+            html += '<button class="' + (p === _newsPage ? 'active' : '') + '" onclick="goPage(' + String(p) + ')">' + String(p) + '</button>';
+          }
+          html += '<button ' + (_newsPage >= totalPages ? 'disabled' : '') + ' onclick="goPage(' + String(_newsPage + 1) + ')">&gt;</button>';
+          pagDiv.innerHTML = html;
+        }
+      }
+
+      document.querySelectorAll('.news-card').forEach(function(card) {
+        card.addEventListener('click', function(e) {
+          if (e.target.closest('.news-card-arrow')) return;
+          var id = card.getAttribute('data-id');
+          if (id) window.location.href = 'news-detail.html?id=' + id;
+        });
+      });
+      document.querySelectorAll('.news-card-arrow').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var card = btn.closest('.news-card');
+          if (card) {
+            var id = card.getAttribute('data-id');
+            if (id) window.location.href = 'news-detail.html?id=' + id;
+          }
+        });
+      });
+
+      setTimeout(function() {
+        document.querySelectorAll('.news-card.fade-up').forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }, 30);
+    })
+    .catch(function(err) {
+      grid.innerHTML = '<div style="text-align:center;padding:60px;color:#EF4444;">加载失败: ' + (err.message || '网络错误') + '</div>';
+      console.error('fetch error:', err);
+    });
+}
+
+function goPage(page) {
+  renderNews(_newsTab, page);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    renderNews(this.dataset.tab, 1);
+  });
+});
+
+
+window.addEventListener('DOMContentLoaded', function() {
+  renderNews('company', 1);
+  setTimeout(function() {
+    var hero = document.querySelector('.page-hero-content.fade-up');
+    if (hero) hero.classList.add('visible');
+  }, 100);
+});
+</script>
+
+
+    <script>
+    document.querySelectorAll('.cases-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.cases-tab').forEach(function(t) { t.classList.remove('active'); });
+            this.classList.add('active');
+            var panel = document.querySelector('.cases-panel[data-panel="' + this.getAttribute('data-tab') + '"]');
+            if (panel) {
+                document.querySelectorAll('.cases-panel').forEach(function(p) { p.classList.remove('active'); });
+                panel.classList.add('active');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智感科技 - 管理后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/news-admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- 登录页 -->
+<div id="loginPage" class="login-page">
+  <div class="login-box">
+    <div class="login-logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#0071E3"/><path d="M12 20l6 6 10-12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>智感科技管理后台</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>用户名</label>
+        <input type="text" id="loginUsername" value="admin" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label>密码</label>
+        <input type="password" id="loginPassword" value="123456" autocomplete="current-password" required>
+      </div>
+      <div id="loginError" class="error-msg"></div>
+      <button type="submit" class="btn-primary">登录</button>
+    </form>
+  </div>
+</div>
+
+<!-- 管理后台主界面 -->
+<div id="mainApp" class="app-container" style="display:none">
+
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#0071E3"/><path d="M12 20l6 6 10-12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>管理后台</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-tab="products" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        产品管理
+      </a>
+      <a class="nav-item" id="navNewsBtn" data-tab="news" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        资讯管理
+      </a>
+      <a class="nav-item" data-tab="config" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        配置中心
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span id="currentUser"></span>
+      <button id="logoutBtn" class="btn-text">退出登录</button>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="main-content">
+
+    <!-- 产品管理面板 -->
+    <div id="productsPanel" class="panel">
+      <div class="panel-header">
+        <h1>产品管理</h1>
+        <div class="header-actions">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索产品名称或描述...">
+            <button id="searchBtn" class="btn-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+          </div>
+          <select id="categoryFilter" class="select-filter">
+            <option value="">全部分类</option>
+          </select>
+          <button id="addProductBtn" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            新增产品
+          </button>
+        </div>
+      </div>
+
+      <div id="productList" class="product-list">
+        <!-- 动态渲染 -->
+      </div>
+
+      <div id="pagination" class="pagination">
+        <!-- 动态渲染 -->
+      </div>
+    </div>
+
+
+    <!-- 资讯管理面板 -->
+    <div id="newsPanel" class="panel" style="display:none">
+      <div class="news-content">
+        <div class="news-header">
+          <h2>资讯管理</h2>
+          <div class="news-header-actions">
+            <button class="btn btn-primary" onclick="openNewsModal(null)">+ 新增资讯</button>
+          </div>
+        </div>
+
+        <!-- 分类筛选 + 查询筛选 -->
+        <div class="news-filters">
+          <div class="news-filter-cat" id="newsCatFilter">
+            <button class="active" onclick="setNewsCat('')">全部</button>
+            <button onclick="setNewsCat('公司动态')">公司动态</button>
+            <button onclick="setNewsCat('行业资讯')">行业资讯</button>
+            <button onclick="setNewsCat('技术前沿')">技术前沿</button>
+            <button onclick="setNewsCat('媒体报道')">媒体报道</button>
+          </div>
+          <div class="news-filter-search">
+            <input type="text" id="newsKeywordInput" placeholder="搜索标题关键词..." onkeydown="if(event.key==='Enter')doNewsSearch()">
+            <select id="newsEnabledFilter" onchange="doNewsSearch()">
+              <option value="">全部状态</option>
+              <option value="1">已上线</option>
+              <option value="0">已下线</option>
+            </select>
+            <button onclick="doNewsSearch()">查询</button>
+          </div>
+        </div>
+
+        <!-- 资讯列表 -->
+        <div class="news-table-wrap">
+          <table class="news-table">
+            <thead>
+              <tr>
+                <th class="col-cover">封面</th>
+                <th>标题</th>
+                <th>分类</th>
+                <th>状态</th>
+                <th>发布时间</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="newsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="newsPagination" class="news-pagination"></div>
+      </div>
+    </div>
+
+    <!-- 配置中心面板 -->
+    <div id="configPanel" class="panel" style="display:none">
+      <div class="panel-header">
+        <h1>配置中心</h1>
+      </div>
+      <div class="config-card">
+        <h3>站点信息</h3>
+        <div class="form-group">
+          <label>网站名称</label>
+          <input type="text" id="siteName" placeholder="智感科技">
+        </div>
+        <div class="form-group">
+          <label>网站标语</label>
+          <input type="text" id="siteTagline" placeholder="机器视觉检测专家">
+        </div>
+        <button id="saveConfigBtn" class="btn-primary">保存配置</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- 新增/编辑产品弹窗 -->
+<div id="productModal" class="modal" style="display:none">
+  <div class="modal-overlay"></div>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle">新增产品</h3>
+      <button class="modal-close" id="modalCloseBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="productForm" class="modal-body">
+      <input type="hidden" id="productId">
+      <div class="form-row">
+        <div class="form-group">
+          <label>产品标题 <span class="required">*</span></label>
+          <input type="text" id="productTitle" required maxlength="100" placeholder="例如：金属底盖缺陷检测设备">
+        </div>
+        <div class="form-group">
+          <label>产品分类</label>
+          <select id="productCategory">
+            <option value="包装行业">包装行业</option>
+            <option value="磁性材料">磁性材料</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>产品描述</label>
+        <textarea id="productDescription" rows="4" maxlength="500" placeholder="详细描述产品功能、特点、优势..."></textarea>
+        <span class="char-count"><span id="descCharCount">0</span>/500</span>
+      </div>
+      <div class="form-group">
+        <label>产品图片</label>
+        <div class="image-upload-area" id="imageUploadArea">
+          <input type="file" id="imageInput" accept="image/*" style="display:none">
+          <div class="upload-placeholder" id="uploadPlaceholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p>点击上传图片 或 拖拽图片到这里</p>
+            <span>支持 JPG/PNG，建议尺寸 1920×1080</span>
+          </div>
+          <div class="image-preview" id="imagePreview" style="display:none">
+            <img id="previewImg" src="" alt="预览">
+            <button type="button" class="remove-image" id="removeImageBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <input type="hidden" id="productImage">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>排序序号</label>
+          <input type="number" id="productSortOrder" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label>状态</label>
+          <select id="productIsActive">
+            <option value="1">启用</option>
+            <option value="0">禁用</option>
+          </select>
+        </div>
+      </div>
+    </form>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="cancelBtn">取消</button>
+      <button type="button" class="btn-primary" id="saveBtn">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div id="deleteModal" class="modal" style="display:none">
+  <div class="modal-overlay"></div>
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <h3>确认删除</h3>
+    </div>
+    <div class="modal-body">
+      <p>确定要删除产品 "<strong id="deleteProductName"></strong>" 吗？此操作不可撤销。</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="deleteCancelBtn">取消</button>
+      <button type="button" class="btn-danger" id="confirmDeleteBtn">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast 提示 -->
+<div id="toast" class="toast"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/block-editor.js"></script>
+  <script src="js/news-admin.js"></script>
+
+<!-- 资讯新增/编辑弹窗 -->
+<div class="news-modal-overlay" id="newsModal">
+  <div class="news-modal">
+    <div class="news-modal-header">
+      <h3 id="newsModalTitle">新增资讯</h3>
+      <button class="news-modal-close" onclick="closeNewsModal()">×</button>
+    </div>
+    <div class="news-modal-body">
+      <div class="news-form">
+
+        <div class="news-form-row">
+          <!-- 封面图 -->
+          <div class="form-group" style="max-width:200px">
+            <label>封面图片</label>
+            <div class="cover-upload">
+              <div class="cover-preview" id="newsCoverPreview">
+                <div class="cover-preview-empty" onclick="document.getElementById('coverInput').click()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <p>点击上传封面图</p>
+                </div>
+              </div>
+              <input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp" onchange="handleCoverInput(this)" style="display:none">
+            </div>
+          </div>
+
+          <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+            <!-- 标题 -->
+            <div class="form-group">
+              <label>标题 <span>*</span></label>
+              <input type="text" id="newsTitle" class="form-control" placeholder="请输入资讯标题" maxlength="120" autocomplete="off">
+            </div>
+            <!-- 分类 -->
+            <div class="form-group">
+              <label>分类 <span>*</span></label>
+              <select id="newsCategory" class="form-control">
+                <option value="">请选择分类</option>
+                <option value="公司动态">公司动态</option>
+                <option value="行业资讯">行业资讯</option>
+                <option value="技术前沿">技术前沿</option>
+                <option value="媒体报道">媒体报道</option>
+              </select>
+            </div>
+            <!-- 摘要 -->
+            <div class="form-group">
+              <label>摘要</label>
+              <textarea id="newsSummary" class="form-control" placeholder="简短描述，列表页展示用（选填）" maxlength="200" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 发布时间 & 状态 -->
+        <div class="news-form-row">
+          <div class="form-group">
+            <label>发布时间</label>
+            <input type="date" id="newsPublishedAt" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>状态</label>
+            <select id="newsEnabled" class="form-control">
+              <option value="1">已上线</option>
+              <option value="0">已下线</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 富文本编辑器 -->
+        <div class="news-editor-wrap">
+          <div class="news-editor-label">详细内容 <span>*</span></div>
+          <div id="newsEditorWrap" style="min-height:240px"></div>
+        </div>
+
+        <div id="newsFormError" style="color:#EF4444;font-size:13px;margin-top:4px"></div>
+      </div>
+    </div>
+    <div class="news-modal-footer">
+      <button class="btn btn-secondary" onclick="closeNewsModal()">取消</button>
+      <button class="btn btn-primary" id="newsSaveBtn" onclick="saveNewsJSON()">保存</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

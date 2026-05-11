@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资讯详情 - 杭州智感科技</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-wrap { padding-top: 72px; }
+    .page-breadcrumb { font-size: 0.8rem; color: #999; padding: 32px 0 0; max-width: 900px; margin: 0 auto; }
+    .page-breadcrumb a { color: #666; text-decoration: none; }
+    .page-breadcrumb a:hover { color: #0071E3; }
+    .article-wrap { max-width: 900px; margin: 0 auto; padding: 40px 40px 80px; }
+    .article-title { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 900; color: #1A1A1A; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .article-date { font-size: 0.82rem; color: #999; margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid #F0F0F0; }
+    .article-body { font-size: 1rem; color: #333; line-height: 1.9; }
+    .article-body .be-text-block { margin-bottom: 24px; }
+    .article-body .be-text-block:last-child { margin-bottom: 0; }
+    .article-img { margin: 36px 0; border-radius: 12px; overflow: hidden; width: 100%; }
+    .article-img img { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .article-img figcaption { font-size: 0.78rem; color: #AAA; text-align: center; margin-top: 10px; }
+    .article-video { margin: 36px 0; border-radius: 12px; overflow: hidden; width: 100%; }
+    .article-video video, .article-video iframe { width: 100%; max-height: 500px; display: block; border-radius: 12px; }
+    .article-loading, .article-error { text-align: center; padding: 80px 0; color: #999; }
+    .article-error { color: #EF4444; }
+    /* 上一篇下一篇 */
+    .article-nav { max-width: 900px; margin: 0 auto 50px; padding: 0 40px; }
+    .article-nav-line { border-top: 1px solid #EDEDED; margin-bottom: 50px; }
+    .article-nav-btns { display: flex; justify-content: space-between; gap: 20px; }
+    .article-nav-btn { flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 300px; height: 80px; padding: 16px 20px; background: #f7f8fa; border: 1px solid #EDEDED; border-radius: 6px; text-decoration: none; color: inherit; transition: all 0.2s; overflow: hidden; }
+    .article-nav-btn:active { transform: scale(0.99); }
+    .article-nav-btn .nav-label { font-size: 0.78rem; color: #999; white-space: nowrap; align-self: flex-start; }
+    .article-nav-btn.next-btn .nav-label { align-self: flex-end; }
+    .article-nav-btn .nav-label .nav-arrow { opacity: 0.5; }
+    .article-nav-btn .nav-title { font-size: 0.85rem; color: #1A1A1A; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-align: center; margin-top: 8px; }
+    .article-nav-btn:hover { background: #0071E3; border-color: #0071E3; color: #fff; }
+    .article-nav-btn:hover .nav-title { color: #fff; }
+    .article-nav-btn:hover .nav-label { color: rgba(255,255,255,0.75); }
+    .article-nav-btn.disabled { background: #f7f8fa; border-color: #EDEDED; cursor: not-allowed; pointer-events: none; }
+    .article-nav-btn.disabled .nav-label { color: #CCC; }
+    .article-nav-btn.disabled .nav-title { color: #999; }
+    @media (max-width: 640px) {
+      .article-wrap { padding: 24px 20px 60px; max-width: 100vw; overflow: hidden; }
+      .article-nav { padding: 0 20px; margin: 48px auto 50px; }
+      .article-nav-btns { flex-direction: column; gap: 10px; align-items: center; }
+      .article-nav-btn { width: 100%; max-width: 300px; height: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><span class="logo-text">智感科技</span><span class="logo-en">ZHIGAN TECH</span></a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="about.html" class="nav-link">关于我们</a>
+        <a href="javascript:void(0)" class="nav-link">产品</a>
+        <a href="javascript:void(0)" class="nav-link">案例</a>
+        <a href="news.html" class="nav-link active">资讯</a>
+        <a href="contact.html" class="nav-link">联系我们</a>
+      </nav>
+      <a href="contact.html" class="nav-consult-btn">立即咨询</a>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-breadcrumb" style="padding-left:40px;">
+      <a href="news.html">资讯</a> / <span id="breadcrumbTitle"></span>
+    </div>
+    <article class="article-wrap" id="articleContent">
+      <div class="article-loading">加载中...</div>
+    </article>
+    <div class="article-nav" id="articleNav">
+      <div class="article-nav-line"></div>
+      <div class="article-nav-btns">
+        <span id="prevArticle"></span>
+        <span id="nextArticle"></span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="footer-logo">智感科技</h3>
+          <p class="footer-tagline">工业视觉检测设备制造商</p>
+        </div>
+        <div class="footer-contact">
+          <h4 class="footer-title">联系我们</h4>
+          <ul class="footer-list">
+            <li><span class="footer-label">地址</span><span>浙江省杭州市余杭区余杭街道钱学森路与智溢路交叉口海创福智中心2幢4层</span></li>
+            <li><span class="footer-label">电话</span><span>0571-87607561</span></li>
+            <li><span class="footer-label">邮箱</span><span>info@zhigantech.com</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2024 杭州智感科技有限公司 版权所有</p></div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    function getQueryParam(name) {
+      var params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function renderBlocks(content) {
+      var blocks = [];
+      try { blocks = JSON.parse(content); } catch(e) { return '<div class="be-text-block">' + content + '</div>'; }
+      var html = '';
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        if (b.type === 'text') {
+          html += '<div class="be-text-block">' + (b.content || '') + '</div>';
+        } else if (b.type === 'image') {
+          html += '<figure class="article-img">';
+          html += '<img src="' + (b.content || '') + '" alt="' + (b.caption || '') + '">';
+          if (b.caption) html += '<figcaption>' + b.caption + '</figcaption>';
+          html += '</figure>';
+        } else if (b.type === 'video') {
+          html += '<div class="article-video">';
+          if (b.content && b.content.match(/\.(mp4|webm|ogg)$/i)) {
+            html += '<video src="' + b.content + '" controls></video>';
+          } else if (b.content) {
+            var embedUrl = b.content;
+            if (!embedUrl.startsWith('http')) embedUrl = 'https://' + embedUrl;
+            html += '<iframe src="' + embedUrl + '" allowfullscreen></iframe>';
+          }
+          if (b.caption) html += '<div style="font-size:0.78rem;color:#AAA;text-align:center;margin-top:8px;">' + b.caption + '</div>';
+          html += '</div>';
+        }
+      }
+      return html;
+    }
+
+    var id = getQueryParam('id');
+    if (!id) {
+      document.getElementById('articleContent').innerHTML = '<div class="article-error">缺少资讯ID参数</div>';
+    } else {
+      fetch('/api/news/' + id)
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          if (!res.success || !res.data || !res.data.id) {
+            document.getElementById('articleContent').innerHTML = '<div class="article-error">资讯不存在或已被删除</div>';
+            return;
+          }
+          var item = res.data;
+          document.title = (item.title || '') + ' - 杭州智感科技';
+          document.getElementById('breadcrumbTitle').textContent = item.title || '';
+          var dateStr = item.published_at ? item.published_at.substring(0, 10) : '';
+          var blocksHtml = renderBlocks(item.content || '[]');
+          document.getElementById('articleContent').innerHTML =
+            '<h1 class="article-title">' + (item.title || '') + '</h1>' +
+            '<div class="article-date">发布时间：' + dateStr + ' &nbsp;|&nbsp; 分类：' + (item.category || '') + '</div>' +
+            '<div class="article-body">' + blocksHtml + '</div>';
+          // 加载上一篇、下一篇
+          var prevDiv = document.getElementById('prevArticle');
+          var nextDiv = document.getElementById('nextArticle');
+          prevDiv.innerHTML = '';
+          nextDiv.innerHTML = '';
+          Promise.all([
+            fetch('/api/news/' + id + '/prev').then(function(r) { return r.json(); }),
+            fetch('/api/news/' + id + '/next').then(function(r) { return r.json(); })
+          ]).then(function(results) {
+            var prevRes = results[0];
+            var nextRes = results[1];
+            if (prevRes.success && prevRes.data && prevRes.data.id) {
+              prevDiv.innerHTML = '<a class="article-nav-btn" href="news-detail.html?id=' + prevRes.data.id + '">' +
+                '<div class="nav-label"><span class="nav-arrow">←</span> 上一篇</div>' +
+                '<div class="nav-title">' + prevRes.data.title + '</div>' +
+                '</a>';
+            } else {
+              prevDiv.innerHTML = '<div class="article-nav-btn disabled">' +
+                '<div class="nav-label"><span class="nav-arrow">←</span> 已经是第一篇了</div>' +
+                '<div class="nav-title" style="display:none"></div>' +
+                '</div>';
+            }
+            if (nextRes.success && nextRes.data && nextRes.data.id) {
+              nextDiv.innerHTML = '<a class="article-nav-btn next-btn" href="news-detail.html?id=' + nextRes.data.id + '">' +
+                '<div class="nav-label">下一篇 <span class="nav-arrow">→</span></div>' +
+                '<div class="nav-title">' + nextRes.data.title + '</div>' +
+                '</a>';
+            } else {
+              nextDiv.innerHTML = '<div class="article-nav-btn disabled next-btn">' +
+                '<div class="nav-label">已经是最后一篇了 <span class="nav-arrow">→</span></div>' +
+                '<div class="nav-title" style="display:none"></div>' +
+                '</div>';
+            }
+          }).catch(function() {
+            prevDiv.innerHTML = '<div class="article-nav-btn disabled">' +
+              '<div class="nav-label"><span class="nav-arrow">←</span> 已经是第一篇了</div>' +
+              '<div class="nav-title" style="display:none"></div>' +
+              '</div>';
+            nextDiv.innerHTML = '<div class="article-nav-btn disabled next-btn">' +
+              '<div class="nav-label">已经是最后一篇了 <span class="nav-arrow">→</span></div>' +
+              '<div class="nav-title" style="display:none"></div>' +
+              '</div>';
+          });
+        })
+        .catch(function() {
+          document.getElementById('articleContent').innerHTML = '<div class="article-error">加载失败，请刷新重试</div>';
+        });
+    }
+  </script>
+</body>
+</html>
